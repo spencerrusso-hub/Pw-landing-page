@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nominal × Pratt & Whitney</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f5; color: #1a1a1a; }
+
+  /* Header */
+  .header {
+    background: #003087;
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #002060;
+  }
+  .header-left { display: flex; align-items: center; gap: 20px; }
+  .nominal-logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .divider { width: 1px; height: 28px; background: rgba(255,255,255,0.3); }
+  .pw-brand {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.5px;
+  }
+  .compliance-badges { display: flex; gap: 8px; }
+  .badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .badge-itar { background: rgba(255,255,255,0.1); color: #a8c4e8; border: 1px solid rgba(168,196,232,0.4); }
+  .badge-airgap { background: rgba(255,255,255,0.1); color: #a8d8b8; border: 1px solid rgba(168,216,184,0.4); }
+  .badge-gov { background: rgba(255,255,255,0.1); color: #e8c4a8; border: 1px solid rgba(232,196,168,0.4); }
+  .badge-export { background: rgba(255,255,255,0.1); color: #e8e8a8; border: 1px solid rgba(232,232,168,0.4); }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #001a4d 0%, #003087 60%, #004ab3 100%);
+    padding: 64px 48px 48px;
+    border-bottom: 3px solid #0085CA;
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #0085CA;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    max-width: 700px;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: #0085CA; }
+  .hero-sub {
+    font-size: 18px;
+    color: #a8c4e8;
+    max-width: 620px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    gap: 0;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    overflow: hidden;
+    max-width: 860px;
+  }
+  .stat {
+    flex: 1;
+    padding: 20px 24px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-num span { color: #0085CA; }
+  .stat-label { font-size: 12px; color: #7aa4cc; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Tabs */
+  .tabs-wrapper {
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 61px;
+    z-index: 90;
+  }
+  .tabs {
+    display: flex;
+    padding: 0 48px;
+    overflow-x: auto;
+    gap: 0;
+  }
+  .tab-btn {
+    padding: 16px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: #003087; }
+  .tab-btn.active { color: #003087; border-bottom-color: #003087; font-weight: 700; }
+
+  /* Content */
+  .content { padding: 48px; max-width: 1200px; margin: 0 auto; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .panel-header { margin-bottom: 40px; }
+  .panel-header h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+  .panel-header p {
+    font-size: 16px;
+    color: #555;
+    max-width: 680px;
+    line-height: 1.6;
+  }
+  .force-multiplier {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #f0f4ff;
+    border: 1px solid #b8caed;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-top: 16px;
+  }
+  .fm-num { font-size: 28px; font-weight: 800; color: #003087; }
+  .fm-label { font-size: 14px; color: #555; }
+
+  /* Section labels */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 16px;
+    margin-top: 40px;
+  }
+  .section-label-primary {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #000;
+    margin-bottom: 16px;
+    margin-top: 40px;
+  }
+
+  /* Job Cards */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+  .job-card {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 20px;
+    transition: box-shadow 0.2s;
+  }
+  .job-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .job-dept {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #003087;
+    margin-bottom: 8px;
+  }
+  .job-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .job-loc { font-size: 12px; color: #888; margin-bottom: 12px; }
+  .job-pain {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .job-pain strong { color: #003087; }
+
+  /* Use Case Cards */
+  .usecase-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .usecase-card {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 24px;
+    transition: box-shadow 0.2s;
+  }
+  .usecase-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .usecase-product {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .product-core { background: #eef2ff; color: #4c6ef5; }
+  .product-connect { background: #f0fdf4; color: #16a34a; }
+  .product-ai { background: #fdf4ff; color: #9333ea; }
+  .usecase-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+  }
+  .usecase-desc { font-size: 14px; color: #555; line-height: 1.6; }
+  .usecase-outcome {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+    font-size: 13px;
+    color: #003087;
+    font-weight: 600;
+  }
+
+  /* Footer */
+  .footer {
+    background: #003087;
+    padding: 40px 48px;
+    margin-top: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-left { color: #7aa4cc; font-size: 13px; }
+  .footer-left strong { color: #fff; display: block; font-size: 16px; margin-bottom: 4px; }
+  .footer-cta {
+    background: #0085CA;
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+
+  @media (max-width: 900px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .usecase-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 32px; }
+    .stats-bar { flex-wrap: wrap; }
+    .content { padding: 24px; }
+    .hero { padding: 40px 24px 32px; }
+    .header { padding: 16px 24px; }
+    .compliance-badges { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-left">
+    <div class="nominal-logo">Nominal</div>
+    <div class="divider"></div>
+    <div class="pw-brand">Pratt &amp; Whitney</div>
+  </div>
+  <div class="compliance-badges">
+    <span class="badge badge-itar">ITAR Ready</span>
+    <span class="badge badge-airgap">Air-Gapped</span>
+    <span class="badge badge-gov">AWS GovCloud</span>
+    <span class="badge badge-export">Export Control</span>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-eyebrow">Nominal × Pratt &amp; Whitney</div>
+  <h1>Your engines generate<br>more data than your<br>tools can <span>handle.</span></h1>
+  <p class="hero-sub">
+    From Archimedes-class test cells in Middletown to F135 sustainment across 900 aircraft worldwide,
+    Pratt &amp; Whitney's engineering teams are running the most data-intensive propulsion programs on earth —
+    and still manually stitching it together in scripts and spreadsheets.
+  </p>
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num">900<span>+</span></div>
+      <div class="stat-label">F135 Engines in Service</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1,000<span>+</span></div>
+      <div class="stat-label">GTF Engines Delivered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Active Development Programs</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Open Engineering Roles</div>
+    </div>
+  </div>
+</section>
+
+<!-- Tabs -->
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('enginetest', this)">Engine Test</button>
+    <button class="tab-btn" onclick="showTab('flighttest', this)">Flight Test</button>
+    <button class="tab-btn" onclick="showTab('ehm', this)">Engine Health Monitoring</button>
+    <button class="tab-btn" onclick="showTab('manufacturing', this)">Manufacturing</button>
+    <button class="tab-btn" onclick="showTab('military', this)">Military Programs</button>
+    <button class="tab-btn" onclick="showTab('digital', this)">Digital Engineering</button>
+  </div>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+  <!-- ENGINE TEST -->
+  <div class="tab-panel active" id="tab-enginetest">
+    <div class="panel-header">
+      <h2>Engine Test Engineering</h2>
+      <p>Middletown and West Palm Beach are running some of the most instrumented test cells on earth.
+        A single GTF or F135 test event generates 100,000+ channels of pressure, temperature, vibration,
+        and flow data — and today, most of that data is processed manually, one run at a time, by engineers
+        who should be analyzing results, not wrangling files.</p>
+      <div class="force-multiplier">
+        <div class="fm-num">10×</div>
+        <div class="fm-label">faster test-to-decision<br>across engine test campaigns</div>
+      </div>
+    </div>
+
+    <div class="section-label">Open Roles — the pain they're being hired to solve</div>
+    <div class="cards-grid">
+      <div class="job-card">
+        <div class="job-dept">Propulsion Test</div>
+        <div class="job-title">Gas Turbine Test Engineer</div>
+        <div class="job-loc">📍 Middletown, CT / West Palm Beach, FL</div>
+        <div class="job-pain">Plans and executes ground test programs for GTF and F135 engines. Managing <strong>hundreds of instrumentation channels per run</strong> with no unified layer to search, compare, or archive across campaigns — each program has its own folder structure and tooling.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Propulsion Test</div>
+        <div class="job-title">Engine Test Cell Engineer</div>
+        <div class="job-loc">📍 Middletown, CT</div>
+        <div class="job-pain">Operates and troubleshoots test cell instrumentation for large commercial engine qualification runs. <strong>Post-test data reduction</strong> is a manual multi-day process — test reports are built by hand from raw DAQ exports before results reach design teams in East Hartford.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Data &amp; Analytics</div>
+        <div class="job-title">Stennis-Class Data Analyst</div>
+        <div class="job-loc">📍 East Hartford, CT</div>
+        <div class="job-pain">Building <strong>custom data pipelines from scratch</strong> to make test cell data accessible to engineers who weren't on-site. Every new test program requires a new toolchain — there's no reusable infrastructure across GTF, F135, and NGAP campaigns.</div>
+      </div>
+    </div>
+
+    <div class="section-label-primary">How Nominal solves it</div>
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">Unified test cell data ingestion</div>
+        <div class="usecase-desc">Automatically ingest DAQ, telemetry, and sensor streams from NI, Dewetron, and HBK instrumentation systems across all Middletown and West Palm Beach test cells. Every channel tagged, time-aligned, and searchable — no post-processing scripts.</div>
+        <div class="usecase-outcome">→ East Hartford engineers see Middletown test data within minutes of a run</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">Cross-campaign regression</div>
+        <div class="usecase-desc">Compare performance across every GTF qualification run and F135 development test automatically. Spot anomalies before they become escapes. Stop rebuilding the same comparison plots for every program review board.</div>
+        <div class="usecase-outcome">→ Test decisions in hours, not days</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-connect">Nominal Connect</span>
+        <div class="usecase-title">Test cell to design feedback loop</div>
+        <div class="usecase-desc">Give every design engineer in East Hartford real-time access to the same test dataset as the cell engineers in Middletown. No more "send me the file" or waiting for the analyst's weekly report. Anomalies surface immediately.</div>
+        <div class="usecase-outcome">→ Eliminate the manual report generation bottleneck</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-ai">Nominal AI</span>
+        <div class="usecase-title">Automated anomaly detection on engine data</div>
+        <div class="usecase-desc">Automatically flag off-nominal signatures in thrust, chamber pressure, turbine temperature, and vibration data. Surface the 2 things that matter in a 100,000-channel dataset — before the post-test debrief, not after.</div>
+        <div class="usecase-outcome">→ From 4-hour post-test reviews to 20-minute debriefs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLIGHT TEST -->
+  <div class="tab-panel" id="tab-flighttest">
+    <div class="panel-header">
+      <h2>Flight Test Engineering</h2>
+      <p>F135 propulsion integration flight test runs across multiple variants, bases, and allied nations.
+        GTF in-flight validation data is collected across hundreds of airline operators. Your flight test
+        engineers are correlating onboard instrumentation with ground-based telemetry manually — and the
+        post-flight backlog is measured in days, not hours.</p>
+      <div class="force-multiplier">
+        <div class="fm-num">8×</div>
+        <div class="fm-label">faster post-flight data review<br>across F135 and GTF programs</div>
+      </div>
+    </div>
+
+    <div class="section-label">Open Roles — the pain they're being hired to solve</div>
+    <div class="cards-grid">
+      <div class="job-card">
+        <div class="job-dept">Flight Test</div>
+        <div class="job-title">Propulsion Flight Test Engineer</div>
+        <div class="job-loc">📍 West Palm Beach, FL / Edwards AFB, CA</div>
+        <div class="job-pain">Supports F135 propulsion integration flight test across F-35A, B, and C variants. <strong>Post-flight correlation between onboard engine data and ground telemetry</strong> is a manual multi-day effort — there's no unified layer to query across variants or sorties.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Flight Test</div>
+        <div class="job-title">Flight Test Data Processing Engineer</div>
+        <div class="job-loc">📍 West Palm Beach, FL</div>
+        <div class="job-pain">Owns <strong>raw flight data processing and reduction pipelines</strong> for military engine programs. Building bespoke post-processing tooling for each new sensor suite or data format — costing days between each flight and analysis completion.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Flight Sciences</div>
+        <div class="job-title">Engine Health Monitoring Flight Test Analyst</div>
+        <div class="job-loc">📍 East Hartford, CT / Eglin AFB, FL</div>
+        <div class="job-pain">Analyzes in-flight EHM data from F135-powered aircraft across multiple services and allied nations. <strong>Correlating flight parameter data with maintenance records and ground test history</strong> is a manual process with no shared data infrastructure.</div>
+      </div>
+    </div>
+
+    <div class="section-label-primary">How Nominal solves it</div>
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">Flight data ingestion and archiving</div>
+        <div class="usecase-desc">Capture every channel from every F135 and GTF flight test event in a structured, searchable archive. Query across sorties by aircraft variant, date, test point, or parameter — without touching raw IRIG or PCM binary files.</div>
+        <div class="usecase-outcome">→ Every sortie's data accessible to every engineer within an hour of landing</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">Ground-to-flight data correlation</div>
+        <div class="usecase-desc">Automatically link onboard engine telemetry with ground-based instrumentation and test cell baseline data. When an in-flight anomaly appears, trace it back to the ground test configuration in seconds — not days of manual cross-referencing.</div>
+        <div class="usecase-outcome">→ Flight-ground data reconciliation from days to hours</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-connect">Nominal Connect</span>
+        <div class="usecase-title">Multi-site flight test data access</div>
+        <div class="usecase-desc">Give engineers at Edwards, Eglin, and East Hartford access to the same flight dataset in real time. No more waiting for the processing engineer's daily report. Anomalies visible to the full team at the same moment they're identified.</div>
+        <div class="usecase-outcome">→ Eliminate the daily "send me the data" cycle</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-ai">Nominal AI</span>
+        <div class="usecase-title">Automated flight anomaly triage</div>
+        <div class="usecase-desc">Automatically flag exceedances, unexpected parameter correlations, or off-nominal performance signatures across F135 sorties and variants. Focus engineer attention on the 2% of channels that deviate — not the 98% that are nominal.</div>
+        <div class="usecase-outcome">→ Clear the post-flight backlog before the next sortie</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENGINE HEALTH MONITORING -->
+  <div class="tab-panel" id="tab-ehm">
+    <div class="panel-header">
+      <h2>Engine Health Monitoring</h2>
+      <p>The GTF fleet crisis made it undeniable: when you can't rapidly query the operational history
+        of thousands of engines across hundreds of operators, the cost is measured in groundings, not
+        spreadsheet hours. F135 EHM across 900+ aircraft in multiple services and allied nations is the
+        same problem at classified scale. The data exists. The infrastructure to act on it doesn't.</p>
+      <div class="force-multiplier">
+        <div class="fm-num">5×</div>
+        <div class="fm-label">faster fleet-wide anomaly<br>identification and response</div>
+      </div>
+    </div>
+
+    <div class="section-label">Open Roles — the pain they're being hired to solve</div>
+    <div class="cards-grid">
+      <div class="job-card">
+        <div class="job-dept">Engine Health Monitoring</div>
+        <div class="job-title">EHM Data Analyst</div>
+        <div class="job-loc">📍 East Hartford, CT</div>
+        <div class="job-pain">Processes EHM telemetry from GTF and F135 fleets to identify degradation trends and maintenance needs. <strong>Turning raw engine parameter data into actionable maintenance decisions</strong> still requires custom Python scripts and manual review for each engine serial number.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Advanced Analytics</div>
+        <div class="job-title">Advanced Analytics Engineer — Propulsion</div>
+        <div class="job-loc">📍 East Hartford, CT</div>
+        <div class="job-pain">Building ML models to predict engine degradation and maintenance intervals across the commercial fleet. The models are sound — <strong>getting clean, consistent data from hundreds of airline operators</strong> into a format the models can use is the actual bottleneck.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Fleet Operations</div>
+        <div class="job-title">Fleet Program Engineer</div>
+        <div class="job-loc">📍 East Hartford, CT / West Palm Beach, FL</div>
+        <div class="job-pain">Manages operational data for a fleet of engines across multiple customers and service environments. <strong>Correlating engine serial number history, time-on-wing, and maintenance records</strong> across fragmented airline and military data systems is still largely manual.</div>
+      </div>
+    </div>
+
+    <div class="section-label-primary">How Nominal solves it</div>
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">Unified fleet telemetry archive</div>
+        <div class="usecase-desc">Ingest EHM telemetry from GTF and F135 fleets into a structured, queryable archive. Each engine's operational history — time-on-wing, thermal cycles, parameter exceedances — organized by serial number, variant, and operator. No more manual reconciliation across airline feeds.</div>
+        <div class="usecase-outcome">→ Fleet-wide anomaly queries in minutes, not weeks</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">Engine serial number traceability</div>
+        <div class="usecase-desc">Link every engine's in-service operational data back to its manufacturing configuration, test history, and design revision. When a fleet event occurs, identify every affected serial number and their operational exposure in a single query — not a multi-week manual audit.</div>
+        <div class="usecase-outcome">→ The GTF disk recall playbook, but fast</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-connect">Nominal Connect</span>
+        <div class="usecase-title">Operator data ingestion pipeline</div>
+        <div class="usecase-desc">Standardize data ingestion from hundreds of airline operators and military customers regardless of their data format or reporting cadence. Give your EHM team a single interface to the fleet — not one Python script per operator.</div>
+        <div class="usecase-outcome">→ Clean fleet data for your ML models, automatically</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-ai">Nominal AI</span>
+        <div class="usecase-title">Predictive degradation detection</div>
+        <div class="usecase-desc">Apply ML models across the full fleet telemetry archive to identify early degradation signatures before they become AOGs. Surface engines approaching a maintenance threshold — proactively, across every operator, not reactively after a grounding.</div>
+        <div class="usecase-outcome">→ From reactive fleet management to predictive maintenance</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANUFACTURING -->
+  <div class="tab-panel" id="tab-manufacturing">
+    <div class="panel-header">
+      <h2>Manufacturing Engineering</h2>
+      <p>North Berwick is producing composite fan blades. East Hartford and Middletown are machining
+        turbine airfoils and rotating components to tolerances measured in microns. The CMM data,
+        SPC charts, NDI records, and production test results for every part live in separate systems —
+        and when a field anomaly occurs, tracing it back to a specific manufacturing batch is a
+        multi-week manual exercise.</p>
+      <div class="force-multiplier">
+        <div class="fm-num">6×</div>
+        <div class="fm-label">faster manufacturing anomaly<br>root cause identification</div>
+      </div>
+    </div>
+
+    <div class="section-label">Open Roles — the pain they're being hired to solve</div>
+    <div class="cards-grid">
+      <div class="job-card">
+        <div class="job-dept">Manufacturing Engineering</div>
+        <div class="job-title">Advanced Manufacturing Engineer — Turbine Airfoils</div>
+        <div class="job-loc">📍 East Hartford, CT / North Berwick, ME</div>
+        <div class="job-pain">Develops and improves manufacturing processes for turbine blades and fan components. <strong>SPC data, CMM results, and NDI records for each production run</strong> live in separate systems with no unified view — correlating a process change to a quality outcome requires manual data assembly.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Manufacturing Engineering</div>
+        <div class="job-title">Manufacturing Data Engineer</div>
+        <div class="job-loc">📍 East Hartford, CT</div>
+        <div class="job-pain">Building data pipelines to connect manufacturing execution systems with quality records and engineering data. <strong>Each production line runs a different MES or data format</strong> — there's no reusable infrastructure for linking process parameters to part quality outcomes across facilities.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Quality Engineering</div>
+        <div class="job-title">Quality Systems Engineer</div>
+        <div class="job-loc">📍 Middletown, CT / Columbus, GA</div>
+        <div class="job-pain">Manages First Article Inspection and ongoing production quality records across turbine component programs. <strong>Tracing a field failure back to a specific manufacturing batch</strong>, tooling setup, and process parameter configuration is a laborious multi-system effort.</div>
+      </div>
+    </div>
+
+    <div class="section-label-primary">How Nominal solves it</div>
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">Unified manufacturing data archive</div>
+        <div class="usecase-desc">Ingest CMM measurements, SPC data, NDI records, and production test results into a single structured archive — linked by part serial number, batch, and process configuration. Every quality record queryable and comparable across facilities and programs.</div>
+        <div class="usecase-outcome">→ One data layer for East Hartford, Middletown, North Berwick, and Columbus</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">Part-level traceability from process to field</div>
+        <div class="usecase-desc">Link every engine component's manufacturing data — process parameters, tooling configuration, inspection results — to its in-service operational history. When a field anomaly occurs, identify the manufacturing batch, operator, and exposure level in a single query.</div>
+        <div class="usecase-outcome">→ Root cause identification from weeks to hours</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-connect">Nominal Connect</span>
+        <div class="usecase-title">Process-to-quality feedback loop</div>
+        <div class="usecase-desc">Automatically link process parameter changes to downstream quality outcomes. When a tooling adjustment or material batch change is made, surface the quality data for all parts produced under that configuration — without a manual data pull from three different systems.</div>
+        <div class="usecase-outcome">→ Process improvements validated in days, not quarters</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-ai">Nominal AI</span>
+        <div class="usecase-title">Predictive quality detection</div>
+        <div class="usecase-desc">Apply ML models across CMM and SPC data to identify early signals of process drift before parts go out of tolerance. Flag tooling wear, material variability, and setup deviations before they create nonconforming hardware — at the machine, not the inspection station.</div>
+        <div class="usecase-outcome">→ Catch escapes at the process, not the field</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MILITARY PROGRAMS -->
+  <div class="tab-panel" id="tab-military">
+    <div class="panel-header">
+      <h2>Military Programs — F135 &amp; NGAP</h2>
+      <p>The F135 is the sole propulsion source for the world's largest fighter program, powering
+        over 900 aircraft across three variants, four services, and more than a dozen allied nations.
+        NGAP is next — a variable-cycle adaptive engine program that will be the most data-intensive
+        development program P&amp;W has ever run. Both live in a world where ITAR constraints,
+        compartmentalized data environments, and legacy tooling are the default.</p>
+      <div class="force-multiplier">
+        <div class="fm-num">3×</div>
+        <div class="fm-label">faster sustainment data<br>turnaround across F135 fleet</div>
+      </div>
+    </div>
+
+    <div class="section-label">Open Roles — the pain they're being hired to solve</div>
+    <div class="cards-grid">
+      <div class="job-card">
+        <div class="job-dept">Military Engines — F135</div>
+        <div class="job-title">F135 Sustainment Data Engineer</div>
+        <div class="job-loc">📍 West Palm Beach, FL</div>
+        <div class="job-pain">Manages data flows between ALIS/ODIN, P&amp;W internal systems, and the services for F135 engine sustainment. <strong>Translating raw EHM telemetry from 900+ aircraft into actionable maintenance decisions</strong> requires a manual data pipeline that breaks with every ODIN update.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Advanced Programs — NGAP</div>
+        <div class="job-title">Systems Engineer — Next Generation Adaptive Propulsion</div>
+        <div class="job-loc">📍 East Hartford, CT / West Palm Beach, FL</div>
+        <div class="job-pain">Defining and managing requirements for the variable-cycle engine that will power 6th-gen fighters. <strong>NGAP test campaigns will generate more data per run than any prior P&amp;W program</strong> — and today there's no data infrastructure designed for that scale.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Military Engines</div>
+        <div class="job-title">Engine Core Upgrade (ECU) Test Engineer</div>
+        <div class="job-loc">📍 West Palm Beach, FL / Middletown, CT</div>
+        <div class="job-pain">Leading test campaigns for the F135 Engine Core Upgrade across development and qualification phases. <strong>Correlating ECU test results against the F135 baseline performance database</strong> is a manual process — there's no unified layer spanning the full F135 test history.</div>
+      </div>
+    </div>
+
+    <div class="section-label-primary">How Nominal solves it</div>
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">F135 test history archive</div>
+        <div class="usecase-desc">Capture and structure the full F135 development and qualification test history — every run, every channel, every variant — in a searchable archive. When ECU test results come in, compare against the baseline automatically, not manually.</div>
+        <div class="usecase-outcome">→ ECU validation against 20 years of F135 test data in minutes</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">NGAP data infrastructure from day one</div>
+        <div class="usecase-desc">Build the data infrastructure for NGAP now — before the first test cell run. Nominal's flexible schema means you're not locked into bespoke tooling that breaks with every hardware configuration change. Set the standard, don't inherit the debt.</div>
+        <div class="usecase-outcome">→ NGAP data ready to query from the first test event</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-connect">Nominal Connect</span>
+        <div class="usecase-title">ALIS/ODIN integration layer</div>
+        <div class="usecase-desc">Standardize the data pipeline between ALIS/ODIN telemetry feeds and P&W's internal engineering systems. When ODIN is updated, Nominal adapts — engineers don't rebuild the pipeline from scratch for each new logistics system release.</div>
+        <div class="usecase-outcome">→ Sustainment data that doesn't break with every ODIN update</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-ai">Nominal AI</span>
+        <div class="usecase-title">Adaptive anomaly detection for variable-cycle engines</div>
+        <div class="usecase-desc">NGAP's variable-cycle architecture means off-nominal is context-dependent — what's normal in turbine mode differs from what's normal in bypass mode. Nominal AI learns the operating envelope and flags deviations across modes automatically.</div>
+        <div class="usecase-outcome">→ Anomaly detection built for engines that don't have a fixed baseline</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL ENGINEERING -->
+  <div class="tab-panel" id="tab-digital">
+    <div class="panel-header">
+      <h2>Digital Engineering &amp; Data Infrastructure</h2>
+      <p>P&amp;W has been investing in digital thread for years. The vision is clear — link design,
+        manufacturing, test, and operational data for every engine, every serial number, across the
+        full lifecycle. The gap is infrastructure: each program built its own toolchain, each facility
+        has its own data format, and the thread is broken at every handoff. The engineers hired to
+        fix this are spending their time on plumbing, not analytics.</p>
+      <div class="force-multiplier">
+        <div class="fm-num">4×</div>
+        <div class="fm-label">faster digital thread<br>implementation across programs</div>
+      </div>
+    </div>
+
+    <div class="section-label">Open Roles — the pain they're being hired to solve</div>
+    <div class="cards-grid">
+      <div class="job-card">
+        <div class="job-dept">Digital Engineering</div>
+        <div class="job-title">Senior Data Engineer — Propulsion Analytics</div>
+        <div class="job-loc">📍 East Hartford, CT</div>
+        <div class="job-pain">Building and maintaining data pipelines ingesting test and operational data from across GTF, F135, and manufacturing programs. <strong>Every new program requires a new custom pipeline</strong> — there's no reusable infrastructure and no common schema across the enterprise.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">Digital Engineering</div>
+        <div class="job-title">Model-Based Systems Engineer (MBSE)</div>
+        <div class="job-loc">📍 East Hartford, CT</div>
+        <div class="job-pain">Manages system-level requirements and interface definitions for engine programs in Cameo and DOORS. <strong>Linking requirements to test evidence and operational data</strong> is a manual process — the thread from requirement to verification to in-service performance is broken at every step.</div>
+      </div>
+      <div class="job-card">
+        <div class="job-dept">IT / Data Platform</div>
+        <div class="job-title">Cloud Data Platform Engineer</div>
+        <div class="job-loc">📍 East Hartford, CT (hybrid)</div>
+        <div class="job-pain">Developing and operating Azure/AWS-based data lakes for engineering and manufacturing analytics. <strong>ITAR and export control requirements</strong> create a bifurcated infrastructure — commercial cloud for GTF, GovCloud for F135 — and engineers manually navigate the boundary every day.</div>
+      </div>
+    </div>
+
+    <div class="section-label-primary">How Nominal solves it</div>
+    <div class="usecase-grid">
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">Reusable data infrastructure across programs</div>
+        <div class="usecase-desc">Deploy once, use across GTF, F135, NGAP, and manufacturing programs. Nominal's flexible schema adapts to each program's data format without requiring a new custom pipeline. Your data engineering team builds capabilities — not connectors.</div>
+        <div class="usecase-outcome">→ Stop rebuilding the same pipeline for every new program</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-core">Nominal Core</span>
+        <div class="usecase-title">Digital thread from design to field</div>
+        <div class="usecase-desc">Link design revisions, manufacturing configurations, test events, and operational data by engine serial number and component part number. When a field anomaly occurs, trace the full history — design, build, test, operation — in a single query.</div>
+        <div class="usecase-outcome">→ The digital thread P&W has been building toward, implemented</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-connect">Nominal Connect</span>
+        <div class="usecase-title">ITAR-aware data environment</div>
+        <div class="usecase-desc">Nominal is built for the controlled environment P&W operates in — ITAR-ready, air-gappable, deployable on AWS GovCloud for military programs and commercial cloud for GTF. Engineers stop navigating the boundary manually; the platform handles it.</div>
+        <div class="usecase-outcome">→ One platform, both environments, no manual boundary management</div>
+      </div>
+      <div class="usecase-card">
+        <span class="usecase-product product-ai">Nominal AI</span>
+        <div class="usecase-title">Analytics on top of structured data, immediately</div>
+        <div class="usecase-desc">Once data is structured in Nominal, AI-powered analytics are available immediately — no separate ML infrastructure to stand up, no data science team required to run queries. Engineers ask questions in natural language and get answers from their own test data.</div>
+        <div class="usecase-outcome">→ From raw data to insight without a data science ticket</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-left">
+    <strong>Nominal × Pratt &amp; Whitney</strong>
+    The data platform built for propulsion engineering at scale.
+  </div>
+  <a href="mailto:sales@nominal.io" class="footer-cta">Request a Demo</a>
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
